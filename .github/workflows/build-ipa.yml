@@ -20,7 +20,10 @@ jobs:
         run: python3 scripts/generate_sounds.py
 
       - name: Generate Xcode project
-        run: xcodegen generate
+        run: |
+          xcodegen generate
+          plutil -p iKeyboardExtension/Info.plist | grep -q "NSExtension"
+          plutil -p iKeyboardExtension/iKeyboardExtension.entitlements | grep -q "group.com.ikeyboard.shared"
 
       - name: Run unit tests on iOS Simulator
         run: |

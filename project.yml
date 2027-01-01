@@ -23,10 +23,6 @@ targets:
     sources:
       - path: iKeyboard
       - path: Shared
-    info:
-      path: iKeyboard/Info.plist
-    entitlements:
-      path: iKeyboard/iKeyboard.entitlements
     dependencies:
       - target: iKeyboardExtension
         embed: true
@@ -46,10 +42,6 @@ targets:
     sources:
       - path: iKeyboardExtension
       - path: Shared
-    info:
-      path: iKeyboardExtension/Info.plist
-    entitlements:
-      path: iKeyboardExtension/iKeyboardExtension.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ikeyboard.app.keyboard
