@@ -1,0 +1,92 @@
+name: iKeyboard
+options:
+  bundleIdPrefix: com.ikeyboard
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+targets:
+  iKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: iKeyboard
+      - path: Shared
+    info:
+      path: iKeyboard/Info.plist
+    entitlements:
+      path: iKeyboard/iKeyboard.entitlements
+    dependencies:
+      - target: iKeyboardExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ikeyboard.app
+        PRODUCT_NAME: iKeyboard
+        INFOPLIST_FILE: iKeyboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iKeyboard/iKeyboard.entitlements
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+
+  iKeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iKeyboardExtension
+      - path: Shared
+    info:
+      path: iKeyboardExtension/Info.plist
+    entitlements:
+      path: iKeyboardExtension/iKeyboardExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ikeyboard.app.keyboard
+        PRODUCT_NAME: iKeyboardExtension
+        INFOPLIST_FILE: iKeyboardExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iKeyboardExtension/iKeyboardExtension.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+
+  iKeyboardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: iKeyboardTests
+    dependencies:
+      - target: iKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ikeyboard.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/iKeyboard.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/iKeyboard"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  iKeyboard:
+    build:
+      targets:
+        iKeyboard: all
+        iKeyboardExtension: all
+        iKeyboardTests: [test]
+    test:
+      targets:
+        - name: iKeyboardTests
+          parallelizable: true
+    archive:
+      config: Release

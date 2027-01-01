@@ -1,0 +1,15 @@
+# Xcode / Swift
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+.DS_Store
+xcuserdata/
+
+# Python
+__pycache__/
+*.pyc
